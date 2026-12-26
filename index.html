@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>ZENCRYPT-098</title>
+</head>
+<body style="background-color: black; color: lime; text-align: center;">
+
+    <h1>🔐 ZENCRYPT-098</h1>
+
+    <h2>Gökdeniz'in Gizli Şifreleme Sistemi</h2>
+
+    <p>Özel şifreleme dünyasına hoş geldin!</p>
+
+    <textarea placeholder="Mesajını buraya yaz..."></textarea>
+
+    <br><br>
+
+    <button>ŞİFRELE</button>
+    <button>ŞİFRE ÇÖZ</button>
+
+<script>
+const alfabe = {
+"A":"⟡·", "B":"—⟡", "C":"◇·",
+"Ç":"·⟡·", "D":"⟡—", "E":"·",
+"F":"◇◇", "G":"—·◇", "Ğ":"⟡⟡",
+"H":"·◇·", "I":"——", "İ":"··",
+"J":"◇—·", "K":"—·", "L":"·—",
+"M":"◇", "N":"◇—", "O":"·◇",
+"Ö":"⟡◇", "P":"—◇", "R":"◇⟡",
+"S":"··⟡", "Ş":"—··", "T":"—",
+"U":"·—◇", "Ü":"◇··", "V":"⟡··",
+"Y":"—⟡·", "Z":"◇◇·"
+};
+
+const kutu = document.querySelector("textarea");
+const butonlar = document.querySelectorAll("button");
+
+butonlar[0].onclick = function() {
+  let mesaj = kutu.value.toLocaleUpperCase("tr-TR");
+  kutu.value = [...mesaj].map(harf =>
+    harf === " " ? "/" : (alfabe[harf] || harf)
+  ).join(" ");
+};
+
+butonlar[1].onclick = function() {
+  const ters = Object.fromEntries(
+    Object.entries(alfabe).map(([harf, kod]) => [kod, harf])
+  );
+
+  kutu.value = kutu.value.split(" ").map(kod =>
+    kod === "/" ? " " : (ters[kod] || kod)
+  ).join("");
+};
+</script>
+</body>
+</html>
